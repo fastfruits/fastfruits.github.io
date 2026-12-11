@@ -137,17 +137,22 @@ function newTab(link) {
     }, 500)
 }
 
-function addLine(text, style, time) {
+function spacesToNbsp(text) {
     var t = ""
     for (let i = 0; i < text.length; i++) {
         if (text.charAt(i) == " " && text.charAt(i + 1) == " ") {
             t += "&nbsp;&nbsp;"
             i++
-        } 
+        }
         else {
             t += text.charAt(i)
         }
     }
+    return t
+}
+
+function addLine(text, style, time) {
+    var t = spacesToNbsp(text)
     setTimeout(function() {
         var next = document.createElement("p");
         next.innerHTML = t
@@ -160,9 +165,112 @@ function addLine(text, style, time) {
 }
 
 function writeLines(name, style, time) {
-    name.forEach(function(item, index) {
+    var lines = []
+    name.forEach(function(item) {
+        lines.push.apply(lines, wrapToWidth(item, style))
+    })
+    lines.forEach(function(item, index) {
         addLine(item, style, index * time)
     })
+}
+
+function wrapToWidth(text, style) {
+    if (/\bbanner-line\b/.test(style || "") || !terminalIsReady()) {
+        return [text]
+    }
+
+    var probe = document.createElement("p")
+    probe.className = style || ""
+    probe.innerHTML = spacesToNbsp(text)
+    probe.style.visibility = "hidden"
+    probe.style.animation = "none"
+    probe.style.whiteSpace = "nowrap"
+    probe.style.overflow = "hidden"
+    before.parentNode.insertBefore(probe, before)
+
+    try {
+        if (probe.clientWidth === 0 || probe.scrollWidth <= probe.clientWidth || probe.querySelector("img, video")) {
+            return [text]
+        }
+        return splitAtWraps(probe) || [text]
+    } finally {
+        probe.remove()
+    }
+}
+
+function splitAtWraps(probe) {
+    var range = document.createRange()
+
+    var indentChars = probe.textContent.match(/^[  ]*(?:[-*][  ]*)?/)[0].length
+    var indentPx = 0
+    var first = document.createTreeWalker(probe, NodeFilter.SHOW_TEXT).nextNode()
+    if (indentChars && first && first.length >= indentChars) {
+        range.setStart(first, 0)
+        range.setEnd(first, indentChars)
+        indentPx = range.getBoundingClientRect().width
+    }
+    if (indentPx > probe.clientWidth / 2) {
+        indentChars = 0
+        indentPx = 0
+    }
+
+    probe.style.whiteSpace = "pre-wrap"
+    probe.style.overflowWrap = "anywhere"
+    probe.style.paddingLeft = indentPx + "px"
+    probe.style.textIndent = -indentPx + "px"
+
+
+    var breaks = []
+    var lineTop = null
+    var walker = document.createTreeWalker(probe, NodeFilter.SHOW_TEXT)
+    var node
+    while ((node = walker.nextNode())) {
+        for (var i = 0; i < node.length; i++) {
+            var code = node.data.charCodeAt(i)
+            if (/\s/.test(node.data.charAt(i)) || (code >= 0xDC00 && code <= 0xDFFF)) {
+                continue
+            }
+            range.setStart(node, i)
+            range.setEnd(node, i + 1)
+            var rect = range.getBoundingClientRect()
+            if (lineTop === null) {
+                lineTop = rect.top
+            } else if (rect.top > lineTop + rect.height / 2) {
+                breaks.push({ node: node, offset: i })
+                lineTop = rect.top
+            }
+        }
+    }
+
+    if (!breaks.length) {
+        return null
+    }
+
+    var pad = "&nbsp;".repeat(indentChars)
+    var pieces = []
+    var start = { node: probe, offset: 0 }
+    breaks.concat([{ node: probe, offset: probe.childNodes.length }]).forEach(function(end, index) {
+        range.setStart(start.node, start.offset)
+        range.setEnd(end.node, end.offset)
+        pieces.push((index === 0 ? "" : pad) + rangeToHtml(range, probe))
+        start = end
+    })
+    return pieces
+}
+
+
+function rangeToHtml(range, root) {
+    var content = range.cloneContents()
+    for (var el = range.commonAncestorContainer; el && el !== root; el = el.parentNode) {
+        if (el.nodeType === 1) {
+            var shell = el.cloneNode(false)
+            shell.appendChild(content)
+            content = shell
+        }
+    }
+    var holder = document.createElement("div")
+    holder.appendChild(content)
+    return holder.innerHTML
 }
 
 function getEl(elid) {
