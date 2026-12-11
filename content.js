@@ -68,6 +68,20 @@ const PROJECTS = [
     repo: "https://github.com/fastfruits/Website",
   },
   {
+    id: "latestle",
+    title: "Latestle",
+    blurb: "Daily game about the news",
+    bullets: [
+      [
+        "This is a daily game that I created because I really like the idea of being informed of whats going on in the world and this is a nice bite-sized delivery",
+        "It is a Python Flask web app that is hosted on Vercel with a PostgreSQL database on Neon",
+        "Daily questions are chosen using capitalized word heuristics which looks for names and locations and then generated different questions"
+      ],
+    ],
+    demo: "resources/sample.mp4",
+    repo: "https://github.com/fastfruits/latestle"
+  },
+  {
     id: "aiapi",
     title: "AI Personality",
     blurb: "AI personality chatbot",
