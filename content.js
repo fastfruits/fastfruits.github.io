@@ -60,10 +60,8 @@ const PROJECTS = [
     title: "Portfolio Website",
     blurb: "this website",
     bullets: [
-      [
-        "This very website, which I programmed with HTML/CSS and JavaScript to show off my portfolio and web development skills like responsiveness and interactivity.",
-        "With this project I deepened my knowledge of HTML, CSS, and JavaScript and learned how to use them to create a website that is both engaging and functional as a portfolio.",
-      ],
+      "This very website, which I programmed with HTML/CSS and JavaScript to show off my portfolio and web development skills like responsiveness and interactivity.",
+      "With this project I deepened my knowledge of HTML, CSS, and JavaScript and learned how to use them to create a website that is both engaging and functional as a portfolio.",
     ],
     repo: "https://github.com/fastfruits/Website",
   },
@@ -72,11 +70,9 @@ const PROJECTS = [
     title: "Latestle",
     blurb: "Daily game about the news",
     bullets: [
-      [
-        "This is a daily game that I created because I really like the idea of being informed of whats going on in the world and this is a nice bite-sized delivery",
-        "It is a Python Flask web app that is hosted on Vercel with a PostgreSQL database on Neon",
-        "Daily questions are chosen using capitalized word heuristics which looks for names and locations and then generated different questions"
-      ],
+      "This is a daily game that I created because I really like the idea of being informed of whats going on in the world and this is a nice bite-sized delivery",
+      "It is a Python Flask web app that is hosted on Vercel with a PostgreSQL database on Neon",
+      "Daily questions are chosen using capitalized word heuristics which looks for names and locations and then generated different questions"
     ],
     demo: "resources/sample.mp4",
     repo: "https://github.com/fastfruits/latestle"
@@ -89,8 +85,8 @@ const PROJECTS = [
       [
         "This is an AI personality chatbot that I created using the OpenAI, Azure, and ElevenLabs APIs. The project was coded in Python and used a range of imports",
         "and libraries to tie all the APIs together, creating a chatbot the user could interact with by speaking directly into their microphone.",
-        "This project taught me a lot about APIs and how to combine them into a compelling project with Python.",
       ],
+      "This project taught me a lot about APIs and how to combine them into a compelling project with Python.",
     ],
     // TODO: this plays the Text-Transcriber video; it needs a recording of its own.
     demo: "resources/sample.mp4",
@@ -129,8 +125,8 @@ const PROJECTS = [
     title: "Neural Network",
     blurb: "Neural network project with NumPy and propagation",
     bullets: [
+      "Quick little neural network project using just NumPy so no Tensorflow or other machine learning frameworks. Wanted to learn about what a network is built out of.",
       [
-        "Quick little neural network project using just NumPy so no Tensorflow or other machine learning frameworks. Wanted to learn about what a network is built out of.",
         "Has two layers and uses forward and backward propagation and a simple weight adjustment function to enable learning. Uses the MNIST handwritten numbers dataset and can achieve",
         "around a 90% accuracy on its predictions.",
       ],
@@ -145,8 +141,8 @@ const PROJECTS = [
       [
         "A submission for my school coding club's GameJam, where the theme was time. The game, a 2D top-down RPG, was written in Java using game development",
         "practices like delta timing, rendering many objects to the screen, and building rudimentary AI for the enemies.",
-        "It won first place in the competition by an almost unanimous member vote.",
       ],
+      "It won first place in the competition by an almost unanimous member vote.",
     ],
     demo: "resources/medievalDemo.mp4",
     repo: "https://github.com/fastfruits/Medieval-RPG",
@@ -181,8 +177,8 @@ const PROJECTS = [
     title: "Ten80 AV Car",
     blurb: "for my high school's Ten80 AV car",
     bullets: [
+      "I joined my school's Ten80 club and became head of the AV car. I coded all the scripts for it to meet the requirements of the Ten80 competition and each of its challenges.",
       [
-        "I joined my school's Ten80 club and became head of the AV car. I coded all the scripts for it to meet the requirements of the Ten80 competition and each of its challenges.",
         "We took the car to many competitions, won often, and were invited to the national finals in Charlotte. With this project I learned to combine software and hardware,",
         "as I programmed sensors like an odometer, IR, and ultrasonic to make the car fully autonomous in each challenge.",
       ],
