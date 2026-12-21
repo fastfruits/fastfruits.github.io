@@ -199,14 +199,19 @@ const PROJECTS = [
     repo: "https://github.com/fastfruits/Benchmark-Test",
   },
 
-  // Not finished, so not listed and not dispatchable. Flip status to "live"
-  // once there are bullets worth showing.
   { id: "jarvis", title: "Jarvis Discord Bot", blurb: "", status: "wip", bullets: [] },
   { id: "news", title: "Daily News Compiler", blurb: "", status: "wip", bullets: [] },
   { id: "wateralarm", title: "Water Alarm Clock", blurb: "", status: "wip", bullets: [] },
 ]
 
 const EXPERIENCES = [
+  {
+    org: "LinkedIn",
+    role: "Software Engineering Intern",
+    bullets: [
+      "Joining the software engineering team in the summer to help develop a social site used by hundreds of millions of people",
+    ]
+  },
   {
     org: "Citizens Bank",
     role: "Automation Developer Co-op",
