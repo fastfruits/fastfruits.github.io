@@ -328,6 +328,18 @@ const SKILL_GROUPS = [
     heading: "Certifications",
     items: [
       {
+        name: "Git Foundations",
+        notes: [
+          "Granted certification by Microsoft for knowledge in Git fundamentals"
+        ]
+      },
+      {
+        name: "Artificial Intelligence Fundamentals",
+        notes: [
+          "Granted certification by IBM SkillsBuild for knowledge in AI fundamentals like CAN, deep learning, and more"
+        ]
+      },
+      {
         name: "CAD and 3D Printing",
         notes: [
           "Learned these skills through engineering classes and applied them throughout projects like the AV car and sanitizer",
